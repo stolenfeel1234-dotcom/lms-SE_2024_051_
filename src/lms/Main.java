@@ -1,0 +1,35 @@
+
+package lms;
+
+import lms.model.Book;
+import lms.model.Member;
+import lms.service.Library;
+
+public class Main {
+    public static void main(String[] args) {
+        Library library = new Library();
+
+        Book book1 = new Book("Clean Code", "Robert C. Martin", "978-0132350884");
+        Book book2 = new Book("Effective Java", "Joshua Bloch", "978-0134685991");
+        Book book3 = new Book("The Pragmatic Programmer", "Hunt & Thomas", "978-0135957059");
+
+        Member member1 = new Member("M001", "Nadeesha Perera");
+        Member member2 = new Member("M002", "Kasun Silva");
+
+        library.addBook(book1);
+        library.addBook(book2);
+        library.addBook(book3);
+
+        library.addMember(member1);
+        library.addMember(member2);
+
+        library.listBooks();
+        library.listMembers();
+
+        try {
+            Book invalidBook = new Book("", "Nobody", "000-0000000000");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Rejected invalid book: " + e.getMessage());
+        }
+    }
+}
