@@ -1,58 +1,68 @@
-
 package lms.model;
 
-public class Member {
+public class Member implements Comparable<Member>{
+
     private String memberId;
     private String name;
     private int borrowedCount;
     private int maxBorrowLimit;
 
-    public Member(String memberId,String name,int maxBorrowLimit) {
+    public Member(String memberId,String name,int maxBorrowLimit){
         setMemberId(memberId);
         setName(name);
         setBorrowedCount(0);
-        this.maxBorrowLimit = maxBorrowLimit;
+        this.maxBorrowLimit =maxBorrowLimit;
     }
 
-    public String getMemberId() {
+    public String getMemberId(){
         return memberId;
     }
 
-    public void setMemberId(String memberId) {
-        if (memberId==null|| memberId.isBlank()) {
-            throw new IllegalArgumentException("Member Id cant be blank");
+    public void setMemberId(String memberId){
+        if (memberId ==null||memberId.isBlank()) {
+            throw new IllegalArgumentException("Member ID cannot be blank");
         }
-        this.memberId =memberId;
+        this.memberId= memberId;
     }
 
-    public String getName() {
+    public String getName(){
         return name;
     }
 
     public void setName(String name) {
-        if (name==null  ||name.isBlank()) {
-            throw new IllegalArgumentException("Name cannot be blank");
+        if (name==null ||name.isBlank()) {
+            throw new IllegalArgumentException("Name cant be blank");
         }
         this.name =name;
     }
 
-    public int getBorrowedCount() {
+    public int getBorrowedCount(){
         return borrowedCount;
     }
 
     public void setBorrowedCount(int borrowedCount){
-        if (borrowedCount <0) {
-            throw new IllegalArgumentException("Borrowed count cannt be negative");
+        if (borrowedCount<0) {
+            throw new IllegalArgumentException(
+                    "Borrowed count cannot be negative"
+            );
         }
         this.borrowedCount = borrowedCount;
     }
 
-    public void incrementBorrowedCount(){
+    public void incrementBorrowedCount() {
         setBorrowedCount(this.borrowedCount + 1);
     }
 
-    public int getMaxBorrowLimit(){
+    public int getMaxBorrowLimit() {
         return maxBorrowLimit;
+    }
+
+    @Override
+    public int compareTo(Member other) {
+        return Integer.compare(
+                other.borrowedCount,
+                this.borrowedCount
+        );
     }
 
     @Override

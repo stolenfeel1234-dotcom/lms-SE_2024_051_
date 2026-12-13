@@ -1,50 +1,73 @@
-
 package lms.model;
 
-public class LibraryItem {
+public abstract class LibraryItem implements Loanable{
+
     private String id;
     private String title;
     private boolean isBorrowed;
 
-    public LibraryItem(String id, String title) {
+    public LibraryItem(String id,String title){
         setId(id);
         setTitle(title);
-        this.isBorrowed = false;
+        this.isBorrowed= false;
     }
 
-    public String getId() {
+    public String getId(){
         return id;
     }
 
     public void setId(String id) {
-        if (id == null || id.isBlank()) {
+        if(id ==null|| id.isBlank()){
             throw new IllegalArgumentException("ID cannot be blank");
         }
-        this.id = id;
+        this.id=id;
     }
 
-    public String getTitle() {
+    public String getTitle(){
         return title;
     }
 
-    public void setTitle(String title) {
-        if (title == null || title.isBlank()) {
-            throw new IllegalArgumentException("Title cannot be blank");
+    public void setTitle(String title){
+        if (title== null|| title.isBlank()){
+            throw new IllegalArgumentException("Title cannt be blank");
         }
-        this.title = title;
+        this.title =title;
     }
 
-    public boolean isBorrowed() {
+    public boolean isBorrowed(){
         return isBorrowed;
     }
 
-    public void setBorrowed(boolean borrowed) {
-        this.isBorrowed = borrowed;
+    public void setBorrowed(boolean borrowed){
+        this.isBorrowed=borrowed;
     }
 
-    public double calculateLateFee(int daysLate) {
-        return daysLate * 10.0;
+    @Override
+    public void loan(Member member){
+
+        if (isBorrowed){
+            System.out.println(title+" is already on loan.");
+            return;
+        }
+
+        if (member.getBorrowedCount()>=member.getMaxBorrowLimit()) {
+            System.out.println(member.getName()+" has reached the borrowing limit.");
+            return;
+        }
+
+        setBorrowed(true);
+        member.incrementBorrowedCount();
+
+        System.out.println(title+" loaned to "+ member.getName());
     }
+
+    @Override
+    public void returnItem() {
+        setBorrowed(false);
+        System.out.println(title + " returned.");
+    }
+
+    public abstract double calculateLateFee(int daysLate);
 
     @Override
     public String toString() {
